@@ -1,0 +1,274 @@
+{
+  "tool": "pytest-slow-report",
+  "version": "0.1.0",
+  "reports": [
+    "examples/current.xml",
+    "examples/run2.xml"
+  ],
+  "top": 5,
+  "summary": {
+    "reports": 2,
+    "unique_tests": 21,
+    "testcases": 42,
+    "total_ms": 7599.0,
+    "total_s": 7.599,
+    "outcomes": {
+      "passed": 36,
+      "failed": 4,
+      "error": 0,
+      "skipped": 2
+    }
+  },
+  "slowest_tests": [
+    {
+      "rank": 1,
+      "id": "tests.test_db::test_full_scan",
+      "classname": "tests.test_db",
+      "name": "test_full_scan",
+      "file": "tests/test_db.py",
+      "class": "(module)",
+      "time_ms": 1900.0,
+      "share_pct": 25.0,
+      "outcome": "passed",
+      "runs": 2
+    },
+    {
+      "rank": 2,
+      "id": "tests.test_report::test_render_table",
+      "classname": "tests.test_report",
+      "name": "test_render_table",
+      "file": "tests/test_report.py",
+      "class": "(module)",
+      "time_ms": 1180.0,
+      "share_pct": 15.5,
+      "outcome": "passed",
+      "runs": 2
+    },
+    {
+      "rank": 3,
+      "id": "tests.test_db.TestQueries::test_slow_query",
+      "classname": "tests.test_db.TestQueries",
+      "name": "test_slow_query",
+      "file": "tests/test_db.py",
+      "class": "TestQueries",
+      "time_ms": 910.0,
+      "share_pct": 12.0,
+      "outcome": "passed",
+      "runs": 2
+    },
+    {
+      "rank": 4,
+      "id": "tests.test_db.TestQueries::test_group_by_day",
+      "classname": "tests.test_db.TestQueries",
+      "name": "test_group_by_day",
+      "file": "tests/test_db.py",
+      "class": "TestQueries",
+      "time_ms": 770.0,
+      "share_pct": 10.1,
+      "outcome": "passed",
+      "runs": 2
+    },
+    {
+      "rank": 5,
+      "id": "tests.test_db::test_migrate",
+      "classname": "tests.test_db",
+      "name": "test_migrate",
+      "file": "tests/test_db.py",
+      "class": "(module)",
+      "time_ms": 700.0,
+      "share_pct": 9.2,
+      "outcome": "passed",
+      "runs": 2
+    }
+  ],
+  "slowest_files": [
+    {
+      "file": "tests/test_db.py",
+      "tests": 7,
+      "total_ms": 5039.0,
+      "share_pct": 66.3
+    },
+    {
+      "file": "tests/test_report.py",
+      "tests": 5,
+      "total_ms": 1459.0,
+      "share_pct": 19.2
+    },
+    {
+      "file": "tests/test_api.py",
+      "tests": 9,
+      "total_ms": 1101.0,
+      "share_pct": 14.5
+    }
+  ],
+  "slowest_classes": [
+    {
+      "class": "(module)",
+      "file": "tests/test_db.py",
+      "tests": 3,
+      "total_ms": 2629.0,
+      "share_pct": 34.6
+    },
+    {
+      "class": "TestQueries",
+      "file": "tests/test_db.py",
+      "tests": 4,
+      "total_ms": 2410.0,
+      "share_pct": 31.7
+    },
+    {
+      "class": "(module)",
+      "file": "tests/test_report.py",
+      "tests": 3,
+      "total_ms": 1315.0,
+      "share_pct": 17.3
+    },
+    {
+      "class": "(module)",
+      "file": "tests/test_api.py",
+      "tests": 6,
+      "total_ms": 740.0,
+      "share_pct": 9.7
+    },
+    {
+      "class": "TestAuth",
+      "file": "tests/test_api.py",
+      "tests": 3,
+      "total_ms": 361.0,
+      "share_pct": 4.8
+    },
+    {
+      "class": "TestMarkdown",
+      "file": "tests/test_report.py",
+      "tests": 2,
+      "total_ms": 144.0,
+      "share_pct": 1.9
+    }
+  ],
+  "baseline": {
+    "path": "examples/baseline.xml",
+    "thresholds": {
+      "regress_ms": 100.0,
+      "regress_pct": 20.0
+    },
+    "baseline_tests": 19,
+    "matched": 18,
+    "new": 3,
+    "removed": 1,
+    "regressions": [
+      {
+        "id": "tests.test_report::test_render_table",
+        "baseline_ms": 420.0,
+        "current_ms": 1180.0,
+        "delta_ms": 760.0,
+        "delta_pct": 181.0
+      },
+      {
+        "id": "tests.test_db::test_full_scan",
+        "baseline_ms": 1200.0,
+        "current_ms": 1900.0,
+        "delta_ms": 700.0,
+        "delta_pct": 58.3
+      },
+      {
+        "id": "tests.test_db.TestQueries::test_group_by_day",
+        "baseline_ms": 305.0,
+        "current_ms": 770.0,
+        "delta_ms": 465.0,
+        "delta_pct": 152.5
+      }
+    ],
+    "improvements": [
+      {
+        "id": "tests.test_db::test_migrate",
+        "baseline_ms": 860.0,
+        "current_ms": 700.0,
+        "delta_ms": -160.0,
+        "delta_pct": -18.6
+      }
+    ],
+    "new_tests": [
+      "tests.test_api::test_metrics_endpoint",
+      "tests.test_api::test_webhook_retry",
+      "tests.test_db.TestQueries::test_pagination"
+    ],
+    "removed_tests": [
+      "tests.test_api::test_legacy_webhook"
+    ]
+  },
+  "failures": [
+    {
+      "file": "examples/current.xml",
+      "id": "tests.test_api::test_rate_limit",
+      "outcome": "failed",
+      "message": "AssertionError: 429 != 200"
+    },
+    {
+      "file": "examples/run2.xml",
+      "id": "tests.test_api::test_rate_limit",
+      "outcome": "failed",
+      "message": "AssertionError: 429 != 200"
+    },
+    {
+      "file": "examples/run2.xml",
+      "id": "tests.test_api::test_webhook_retry",
+      "outcome": "failed",
+      "message": "TimeoutError: webhook not delivered within 5s"
+    },
+    {
+      "file": "examples/run2.xml",
+      "id": "tests.test_report.TestMarkdown::test_tables",
+      "outcome": "failed",
+      "message": "AssertionError: expected 3 rows, got 2"
+    }
+  ],
+  "skipped": [
+    {
+      "file": "examples/current.xml",
+      "id": "tests.test_report::test_pdf_export",
+      "reason": "PDF backend not installed"
+    },
+    {
+      "file": "examples/run2.xml",
+      "id": "tests.test_report::test_pdf_export",
+      "reason": "PDF backend not installed"
+    }
+  ],
+  "flaky_candidates": [
+    {
+      "id": "tests.test_api::test_webhook_retry",
+      "classname": "tests.test_api",
+      "name": "test_webhook_retry",
+      "passes": 1,
+      "failures": 1,
+      "errors": 0,
+      "skips": 0,
+      "runs": 2,
+      "files": [
+        "examples/current.xml",
+        "examples/run2.xml"
+      ],
+      "failed_in": [
+        "examples/run2.xml"
+      ]
+    },
+    {
+      "id": "tests.test_report.TestMarkdown::test_tables",
+      "classname": "tests.test_report.TestMarkdown",
+      "name": "test_tables",
+      "passes": 1,
+      "failures": 1,
+      "errors": 0,
+      "skips": 0,
+      "runs": 2,
+      "files": [
+        "examples/current.xml",
+        "examples/run2.xml"
+      ],
+      "failed_in": [
+        "examples/run2.xml"
+      ]
+    }
+  ],
+  "exit_code": 0
+}

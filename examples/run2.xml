@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuite name="pytest" errors="0" failures="3" skipped="1" tests="21" time="7.512" timestamp="2026-12-29T18:12:44.902231+09:00" hostname="ci-runner-07">
+  <testcase classname="tests.test_api" name="test_health" time="0.013" />
+  <testcase classname="tests.test_api" name="test_list_orders" time="0.150" />
+  <testcase classname="tests.test_api" name="test_create_order" time="0.225" />
+  <testcase classname="tests.test_api" name="test_rate_limit" time="0.122">
+    <failure message="AssertionError: 429 != 200">tests/test_api.py:88: AssertionError</failure>
+  </testcase>
+  <testcase classname="tests.test_api" name="test_webhook_retry" time="0.035">
+    <failure message="TimeoutError: webhook not delivered within 5s">tests/test_api.py:214: TimeoutError</failure>
+  </testcase>
+  <testcase classname="tests.test_api" name="test_metrics_endpoint" time="0.080" />
+  <testcase classname="tests.test_api.TestAuth" name="test_login_ok" time="0.188" />
+  <testcase classname="tests.test_api.TestAuth" name="test_token_refresh" time="0.108" />
+  <testcase classname="tests.test_api.TestAuth" name="test_rejects_bad_password" time="0.061" />
+  <testcase classname="tests.test_report" name="test_render_table" time="1.150" />
+  <testcase classname="tests.test_report" name="test_export_json" time="0.132" />
+  <testcase classname="tests.test_report" name="test_pdf_export" time="0.000">
+    <skipped type="pytest.xfail" message="PDF backend not installed" />
+  </testcase>
+  <testcase classname="tests.test_report.TestMarkdown" name="test_tables" time="0.048">
+    <failure message="AssertionError: expected 3 rows, got 2">tests/test_report.py:132: AssertionError</failure>
+  </testcase>
+  <testcase classname="tests.test_report.TestMarkdown" name="test_footnotes" time="0.054" />
+  <testcase classname="tests.test_db" name="test_connect" time="0.029" />
+  <testcase classname="tests.test_db" name="test_full_scan" time="1.870" />
+  <testcase classname="tests.test_db" name="test_migrate" time="0.690" />
+  <testcase classname="tests.test_db.TestQueries" name="test_join_orders" time="0.515" />
+  <testcase classname="tests.test_db.TestQueries" name="test_group_by_day" time="0.770" />
+  <testcase classname="tests.test_db.TestQueries" name="test_slow_query" time="0.905" />
+  <testcase classname="tests.test_db.TestQueries" name="test_pagination" time="0.205" />
+</testsuite>
