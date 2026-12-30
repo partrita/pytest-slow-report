@@ -71,4 +71,4 @@ Removed tests: `tests.test_api::test_legacy_webhook`
 | `tests.test_report.TestMarkdown::test_tables` | 1 | 1 | 0 | 0 | `examples/run2.xml` |
 
 ---
-<sub>pytest-slow-report 0.1.0</sub>
+<sub>pytest-slow-report 0.2.0</sub>

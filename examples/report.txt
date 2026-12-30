@@ -1,4 +1,4 @@
-pytest-slow-report 0.1.0 — pytest slow report
+pytest-slow-report 0.2.0 — pytest slow report
 
 Reports analyzed : 2 (examples/current.xml, examples/run2.xml)
 Baseline         : examples/baseline.xml

@@ -1,0 +1,41 @@
+[package]
+name = "pytest-slow-report"
+version = "0.2.0"
+edition = "2021"
+rust-version = "1.80"
+description = "Read pytest JUnit XML offline and report the slowest tests, per-file/class totals, baseline regressions, failures/skips and flaky candidates as text, PR-comment Markdown or JSON. Pure Rust single static binary."
+readme = "README.md"
+license = "MIT"
+authors = ["Taeyoon Kim <partrita@users.noreply.github.com>"]
+repository = "https://github.com/partrita/pytest-slow-report"
+keywords = [
+    "pytest",
+    "junit-xml",
+    "slow-tests",
+    "regression",
+    "flaky",
+    "ci",
+    "test-report",
+    "github-actions",
+    "cli",
+]
+categories = ["command-line-utilities", "development-tools::testing"]
+
+[lib]
+name = "pytest_slow_report"
+path = "src/lib.rs"
+
+[[bin]]
+name = "pytest-slow-report"
+path = "src/main.rs"
+
+[dependencies]
+# Intentionally empty: the tool is a single dependency-free, pure Rust binary
+# (no C compiler, no proc-macro crates) that links statically with musl.
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

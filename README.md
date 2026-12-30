@@ -2,14 +2,15 @@
 
 [![CI](https://github.com/partrita/pytest-slow-report/actions/workflows/ci.yml/badge.svg)](https://github.com/partrita/pytest-slow-report/actions/workflows/ci.yml)
 [![GitHub release](https://img.shields.io/github/v/release/partrita/pytest-slow-report?color=blue)](https://github.com/partrita/pytest-slow-report/releases)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB.svg?logo=python&logoColor=white)](pyproject.toml)
-[![dependencies: none](https://img.shields.io/badge/dependencies-none*-brightgreen.svg)](pyproject.toml)
+[![Rust 1.80+](https://img.shields.io/badge/rust-1.80%2B-orange.svg?logo=rust&logoColor=white)](Cargo.toml)
+[![pure Rust](https://img.shields.io/badge/pure%20Rust-single%20binary-brightgreen.svg)](Cargo.toml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
 
 **Your CI got three minutes slower this week and nobody knows which test did it.**
 
-`pytest-slow-report` reads the JUnit XML pytest already writes (`pytest --junitxml=report.xml`) and
-tells you, offline and with **zero runtime dependencies**:
+`pytest-slow-report` **v0.2.0 — a pure Rust rewrite (single static binary)** — reads the JUnit XML pytest
+already writes (`pytest --junitxml=report.xml`) and tells you, offline and with **zero dependencies**
+(no crates, no Python runtime, no libc):
 
 - the **slowest N tests** and their share of total test time,
 - **cumulative time per file and per class**,
@@ -22,21 +23,31 @@ tells you, offline and with **zero runtime dependencies**:
 Output is plain **text**, PR-comment-ready **Markdown**, or **JSON**. Exit code `1` with
 `--fail-on-regression` turns the comparison into a CI gate.
 
-<sub>`*` no runtime dependencies on Python 3.10+ — standard library only, fully offline, nothing is uploaded anywhere.</sub>
+<sub>v0.2.0 is a pure Rust rewrite of the v0.1.0 Python CLI (the Python baseline is preserved at git tag `v0.1.0`).
+The crate has **zero dependencies** — no C compiler, no Python runtime, no libc (the release asset is a
+~0.71 MB statically linked x86_64 Linux musl binary). Fully offline; nothing is uploaded anywhere.</sub>
 
 ## Install
 
-No install needed — run straight from git with [`uvx`](https://docs.astral.sh/uv/):
+**Prebuilt static binary (Linux x86_64, musl — no libc, no Python):** download the
+`pytest-slow-report-x86_64-unknown-linux-musl` asset from the
+[v0.2.0 release](https://github.com/partrita/pytest-slow-report/releases/tag/v0.2.0), `chmod +x` it and run it:
 
 ```bash
-uvx --from git+https://github.com/partrita/pytest-slow-report pytest-slow-report analyze report.xml
+curl -LO https://github.com/partrita/pytest-slow-report/releases/download/v0.2.0/pytest-slow-report-x86_64-unknown-linux-musl
+chmod +x pytest-slow-report-x86_64-unknown-linux-musl
+mv pytest-slow-report-x86_64-unknown-linux-musl ~/.local/bin/pytest-slow-report
+pytest-slow-report analyze junit.xml --top 10
 ```
 
-Or install it:
+**From source** (Rust 1.80+):
 
 ```bash
-pip install git+https://github.com/partrita/pytest-slow-report
-# PyPI release is planned — until then install from git (or clone + pip install -e .)
+git clone https://github.com/partrita/pytest-slow-report && cd pytest-slow-report
+cargo build --release            # target/release/pytest-slow-report
+# or a fully static musl build:
+rustup target add x86_64-unknown-linux-musl
+cargo build --release --target x86_64-unknown-linux-musl
 ```
 
 ## Quick start
@@ -112,7 +123,7 @@ pytest-slow-report analyze junit.xml --baseline baseline.xml --format json --out
 - name: Slow-test report + regression gate
   if: always()
   run: |
-    uvx --from git+https://github.com/partrita/pytest-slow-report pytest-slow-report analyze junit.xml \
+    pytest-slow-report analyze junit.xml \
       --baseline baseline.xml --top 10 --format markdown --output slow-report.md --fail-on-regression
     # Markdown is ready for the Step Summary or a PR comment:
     cat slow-report.md >> "$GITHUB_STEP_SUMMARY"
@@ -153,7 +164,7 @@ bash examples/run_demo.sh
 `pytest-slow-report analyze examples/current.xml examples/run2.xml --baseline examples/baseline.xml --top 5 --format text --output examples/report.txt` (`examples/report.txt`):
 
 ```text
-pytest-slow-report 0.1.0 — pytest slow report
+pytest-slow-report 0.2.0 — pytest slow report
 
 Reports analyzed : 2 (examples/current.xml, examples/run2.xml)
 Baseline         : examples/baseline.xml
@@ -303,7 +314,7 @@ Removed tests: `tests.test_api::test_legacy_webhook`
 | `tests.test_report.TestMarkdown::test_tables` | 1 | 1 | 0 | 0 | `examples/run2.xml` |
 
 ---
-<sub>pytest-slow-report 0.1.0</sub>
+<sub>pytest-slow-report 0.2.0</sub>
 ```
 
 `... --format json --output examples/report.json` (`examples/report.json`) — excerpt (summary + top slowest tests):
@@ -311,7 +322,7 @@ Removed tests: `tests.test_api::test_legacy_webhook`
 ```json
 {
   "tool": "pytest-slow-report",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "reports": [
     "examples/current.xml",
     "examples/run2.xml"
@@ -404,8 +415,10 @@ malformed inputs, bad `--format`, `--top -1` and `--regress-ms -5` exit `2`.
 
 - **JUnit XML only** — no pytest plugin needed, works with any runner that emits JUnit XML, but the
   file/class split relies on pytest's dotted `classname` convention (see the heuristic above).
-- **The whole XML document is parsed in memory** with `xml.etree.ElementTree`; very large reports
+- **The whole XML document is parsed in memory** with an in-crate XML parser; very large reports
   (hundreds of MB) are not streamed. XML entity declarations (`<!ENTITY`) are rejected.
+- **Long options must be spelled out in full** (no argparse prefix abbreviation; v0.1.0 accepted
+  `--form json`). Parse errors carry the same expat-style messages and positions as v0.1.0.
 - **Slowdown thresholds are relative to a single baseline file**; there is no multi-baseline / median
   comparison.
 - Timings are whatever the runner wrote into `time="..."`; tests with no `time` attribute count as
@@ -414,15 +427,36 @@ malformed inputs, bad `--format`, `--top -1` and `--regress-ms -5` exit `2`.
 - Only `<testcase>`, `<failure>`, `<error>`, `<skipped>` are interpreted; `<system-out>` and
   `<properties>` are ignored.
 
+## Benchmarks — Python v0.1.0 vs Rust v0.2.0
+
+Warm median of 3 runs, byte-identical output verified on every run (stdout and exit code; only the embedded
+version string is normalised). Synthetic deterministic JUnit XML (seed 20261230): three reports
+(`baseline.xml`, `run1.xml`, `run2.xml`), each with 80,000 unique tests (8.9 MB per file) spread over 120
+modules and 5 classes, with ~10% failures/errors, ~3% skips and in-report retries. Scripts and raw results
+live in `work/rust-migration/benchmarks/` of the workspace that built this release.
+
+| Workload | Python v0.1.0 | Rust v0.2.0 | Speed-up |
+|---|---:|---:|---:|
+| `analyze run1.xml --top 20` (text) | 1.165 s | 0.412 s | **2.8×** |
+| `analyze run1.xml run2.xml --baseline baseline.xml --top 20` (text) | 3.224 s | 1.051 s | **3.1×** |
+| same inputs, `--format json` (10.9 MB output) | 3.349 s | 1.101 s | **3.0×** |
+| same inputs, `--format markdown` | 3.056 s | 1.012 s | **3.0×** |
+| same inputs `--fail-on-regression --regress-ms 50 --regress-pct 10`, JSON (exit 1) | 3.324 s | 1.058 s | **3.1×** |
+| `analyze run1.xml run2.xml --top 0`, Markdown (all 80k rows, 9.2 MB output) | 2.308 s | 0.750 s | **3.1×** |
+
 ## Development
 
 ```bash
-uv venv && uv pip install -e ".[dev]"
-pytest            # 127 tests
-ruff check .
+cargo fmt --check
+cargo clippy --target x86_64-unknown-linux-musl --all-targets -- -D warnings
+cargo test --locked --target x86_64-unknown-linux-musl   # 96 tests (unit + CLI + bundled demo)
 bash examples/run_demo.sh   # regenerate examples/ (then `git diff --exit-code -- examples/`)
-uv build          # wheel + sdist
+cargo build --release --target x86_64-unknown-linux-musl  # static binary
 ```
+
+Test suite: 96 Rust tests — 69 unit (XML parser, JUnit loader, classname split, aggregation, baseline
+comparison, flaky detection, Python-compatible number formatting, renderers), 23 CLI end-to-end tests and
+4 bundled demo/examples tests.
 
 ## License
 
