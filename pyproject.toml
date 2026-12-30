@@ -9,7 +9,7 @@ description = "Read pytest JUnit XML offline and report the slowest tests, per-f
 readme = "README.md"
 requires-python = ">=3.10"
 license = { file = "LICENSE" }
-authors = [{ name = "Kim Taeyun" }]
+authors = [{ name = "Taeyoon Kim" }]
 keywords = [
     "pytest",
     "junit-xml",
